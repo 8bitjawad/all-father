@@ -1,0 +1,9 @@
+# === Core dependencies ===
+pygame==2.5.2
+Pillow==10.3.0
+requests==2.31.0
+pyttsx3==2.90
+
+# === Optional / Dev helpers ===
+# Used for formatting API responses, logs, etc.
+# rich==13.7.0

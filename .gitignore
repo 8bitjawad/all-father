@@ -1,0 +1,57 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.log
+*.sqlite3
+*.db
+
+# Virtual environments
+venv/
+.env/
+.venv/
+env/
+ENV/
+
+# === OS junk ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === IDE files ===
+.vscode/
+.idea/
+*.code-workspace
+
+# === Build / cache ===
+*.egg-info/
+dist/
+build/
+*.spec
+
+# === Test artifacts ===
+coverage/
+.pytest_cache/
+tests/__pycache__/
+
+# === API Keys & local configs ===
+.env
+*.env
+config_local.py
+config_backup.py
+
+# === Media / Assets (optional large files) ===
+# Uncomment if you plan to exclude big images/videos
+# assets/icons/*.png
+# assets/fonts/*.ttf
+
+# === Jupyter Notebooks ===
+.ipynb_checkpoints/
+
+# === Backup / temp files ===
+*.bak
+*.tmp
+*.swp
+*.swo
