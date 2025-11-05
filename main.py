@@ -1,4 +1,5 @@
-import time, threading, datetime
+import time, threading
+from datetime import datetime
 from ui import UI
 from utils.fetch_weather import get_weather
 from utils.fetch_aqi import get_aqi
@@ -37,16 +38,14 @@ def periodic_fetch():
 def morning_greeting():
     last_day = None
     while True:
-        now = datetime.datetime.now()
+        now = datetime.now()  # Fixed: removed duplicate 'datetime'
         if now.hour == 8 and now.minute == 0 and last_day != now.date():
             w = data.get("weather", {})
             a = data.get("aqi", {})
-            msg = f"Good morning. It’s {w.get('temp','--')} degrees and {a.get('cat','--')} air quality."
+            msg = f"Good morning. It's {w.get('temp','--')} degrees and {a.get('cat','--')} air quality."
             speak(msg)
             last_day = now.date()
         time.sleep(20)
-from datetime import datetime
-from tts import speak
 
 def main():
     screen = boot_animation()
@@ -63,10 +62,24 @@ def main():
     
     threading.Thread(target=periodic_fetch, daemon=True).start()
     threading.Thread(target=morning_greeting, daemon=True).start()
+    
+    # Initial data fetch
     data["weather"], data["aqi"], data["news"] = get_weather(), get_aqi(), get_news()
+    
     ui = UI()
-    while ui.render(data) or ui:
-        pass
+    running = True
+    while running:
+        import pygame
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    running = False
+        
+        ui.render(data)
+    
+    pygame.quit()
 
 if __name__ == "__main__":
     main()
